@@ -13,3 +13,8 @@ trained_model*
 *.txt
 *.png
 *.jpeg
+# local junk (do not commit build output or editor files)
+__pycache__/
+nohup.out
+*.gch
+a.out

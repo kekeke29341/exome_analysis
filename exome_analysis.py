@@ -5,7 +5,7 @@ def check_known_genes(known_genes, ad_file):
 	known_snps = []
 	for line in ad_file:
 		tmp  = line.split('\t')
-		if tmp[10] in known_genes == True:
+		if tmp[10] in known_genes:
 			print 'Found %s in VCF'%tmp[10]
 			if int(tmp[23].find('rs')) == -1:
                         	known_snps.append(line)
@@ -19,7 +19,7 @@ def check_standard_mutation(lines):
 		tmp = line.split('\t')
 		#maf < 0.05
 		try:
-			if float(tmo[41]) < 0.05:
+			if float(tmp[41]) < 0.05:
 				if int(tmp[23].find('rs')) == -1:
 					if int(tmp[11].find('nonsense')) == -1:
 						print line
@@ -38,13 +38,13 @@ if __name__ == "__main__":
         #AR_file for one patient
 	f_ar = open(argvs[1])
 	text_ar = f_ar.read()
-	f_ar.close
+	f_ar.close()
         lines_ar = text_ar.split('\r')
 
         #AD_file for one patient
 	f_ad = open(argvs[2])
 	text_ad = f_ad.read()
-	f_ad.close
+	f_ad.close()
         lines_ad = text_ad.split('\r')
 
         #Export file
